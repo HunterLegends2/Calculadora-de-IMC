@@ -1,0 +1,142 @@
+<html>
+    <head>
+        <title>IMC</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="app.js"></script>
+    </head>
+    <body>
+        <div class="container_box">
+            <div class="container_imc">
+                <div class="container_title">
+                    <h1>Calculadora de IMC</h1>
+                </div>
+                <div class="container_calculator">
+                    <input type="number" name="input_peso" placeholder="Peso (kg)">
+                    <input type="number" name="input_altura" placeholder="Altura (m)">
+                </div>
+                <div class="container_button">
+                    <button onclick="calcularIMC()"  name="calculator">Calcular</button>
+                </div>
+            </div>
+        </div>
+        <style>
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin: 0;
+                background-image: linear-gradient(to bottom, rgb(50, 50, 50), rgb(1, 1, 1) );
+            }
+            div{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border-radius: 5px;
+            }
+
+            input {
+                width: 30%;
+                height: 50%;
+                border-radius: 5px;
+                border: none;
+                padding: 0.5em;
+                font-size: 1.2em;
+                margin: 5px;
+                outline: none;
+                background-color: rgb(25, 25, 25);
+                color: rgb(225, 225, 225);
+            }
+            input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+                margin: 0;
+            }
+
+            button {
+                text-align: center;
+                width: 30%;
+                height: 40%;
+                border-radius: 5px;
+                border: none;
+                padding: 0.5em;
+                font-size: 1em;
+                margin: 5px;
+                background-color: rgb(25, 25, 25);
+                color: rgb(225, 225, 225);
+            }
+
+            button:hover {
+                background-color: rgb(225, 225, 225);
+                color: rgb(25, 25, 25);
+            }
+
+            .container_title, .container_calculator, .container_button {
+                width: 100%;
+            }
+
+            .container_box {
+                width: 50vh;
+                height: 50vh;
+                background-color: rgb(50, 50, 50);
+            }
+            .container_imc {
+                flex-direction: column;
+                height: 100%;
+                width: 100%;
+                box-shadow: 0px 0px 10px 0px rgb(25, 25, 25);
+            }
+            .container_title{
+                height: 40%;
+                color: rgb(225, 225, 225);
+            }
+            .container_calculator {
+                height: 20%;
+            }
+            .container_button {
+                align-items: baseline;
+                height: 40%;
+            }
+        </style>
+        <script>
+            let peso = document.getElementsByName("input_peso")[0].value;
+            let altura = document.getElementsByName("input_altura")[0].value;
+            let qualidade = "";
+
+            function calcularIMC() {
+                peso = document.getElementsByName("input_peso")[0].value;
+                altura = document.getElementsByName("input_altura")[0].value / 100;
+                if (peso > 0 && altura > 0) {
+                    let imc = peso / (altura * altura);
+                    if (imc < 18.5) {
+                        qualidade = "Abaixo do peso";
+                    } else if (imc >= 18.5 && imc < 25) {
+                        qualidade = "Peso normal";
+                    } else if (imc >= 25 && imc < 30) {
+                        qualidade = "Sobrepeso";
+                    } else if (imc >= 30 && imc < 35) {
+                        qualidade = "Obesidade grau I";
+                    } else if (imc >= 35 && imc < 40) {
+                        qualidade = "Obesidade grau II";
+                    } else {
+                        qualidade = "Obesidade grau III";
+                    }
+                    imc = imc.toFixed(2);
+                    document.getElementsByClassName("container_title")[0].innerHTML = `<h1 style="text-align: center;">Seu IMC é ${imc}<br> ${qualidade}</h1>`;
+                    document.querySelector(".container_calculator").style.display = "none";
+                    document.getElementsByName("calculator")[0].innerHTML = `Calcular novamente`;
+                    document.getElementsByName("calculator")[0].onclick = reiniciar;
+                } else {
+                    document.getElementsByClassName("container_title")[0].innerHTML = `<h1 style="text-align: center;">Preencha os campos corretamente</h1>`;
+                }
+            }
+
+            function reiniciar() {
+                document.getElementsByName("input_peso")[0].value = "";
+                document.getElementsByName("input_altura")[0].value = "";
+                document.getElementsByClassName("container_title")[0].innerHTML = `<h1 style="text-align: center;">Calculadora de IMC</h1>`;
+                document.querySelector(".container_calculator").style.display = "flex";
+                document.getElementsByName("calculator")[0].innerHTML = `Calcular`;
+                document.getElementsByName("calculator")[0].onclick = calcularIMC;
+            }
+        </script>
+    </body>
+</html>
